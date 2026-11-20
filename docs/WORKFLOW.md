@@ -32,8 +32,8 @@ Upload source files and selected evidence rather than the entire generated Vivad
 Clone once into your preferred projects directory:
 
 ```powershell
-git clone https://github.com/A7ma06/FPGA-Mini-Projects.git
-cd FPGA-Mini-Projects
+git clone https://github.com/A7ma06/FPGA-Projects.git
+cd FPGA-Projects
 ```
 
 After editing a project, stage only its intended files. Example:

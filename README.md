@@ -1,4 +1,4 @@
-# FPGA Mini Projects
+# FPGA Projects
 **Ahmed Abdel · SystemVerilog · Nexys Video · Vivado**
 
 Small FPGA builds, documented from RTL to simulation and hardware demonstration. Each project will keep its source, verification evidence and measured results together.

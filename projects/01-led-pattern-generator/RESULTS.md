@@ -1,43 +1,20 @@
-# LED Pattern Generator — Results
+# Project 01 — Evidence and Results
 
-**Status:** No measurements recorded.  
-**Source commit:** Pending  
-**Date:** Pending  
-**Board / FPGA part:** Pending  
-**Tool version:** Pending  
-**Top module / parameters:** Pending  
+**Milestone:** Single-LED blinker functioning; full eight-LED pattern generator not yet implemented.
 
-## Simulation
-
-| Check | Expected | Observed | Pass/fail | Evidence |
-| --- | --- | --- | --- | --- |
-| Fill in | | Not run | Pending | Pending |
-
-Record simulation commands/settings, test duration and seed if randomised.
-
-## Implementation
-
-| Metric | Value | Evidence |
+| Category | Configuration | Result / evidence status |
 | --- | --- | --- |
-| Requested clock frequency / period | Not recorded | Pending |
-| Implemented setup WNS / TNS | Not measured | Pending |
-| Implemented hold WHS / THS | Not measured | Pending |
-| Unconstrained timing paths / clock checks | Not checked | Pending |
-| LUTs | Not measured | Pending |
-| Flip-flops | Not measured | Pending |
-| BRAM / DSP usage | Not measured | Pending |
-| Relevant latency / throughput | Not measured / not applicable | Pending |
+| Clock | Nexys Video oscillator 100 MHz, 10 ns period | Board specification / constrained |
+| Hardware toggle interval | 50,000,000 clock cycles | **0.5 s expected** by calculation; no physical instrument measurement |
+| Full blink frequency | ON/OFF cycle | **1 Hz expected** by calculation |
+| Simulation | XSim, `TOGGLE_CYCLES=10`, `clk` period 10 ns | Observed LED high at 105 ns, low at 205 ns |
+| Simulation termination | 210 ns | `Test completed` and `$finish` reported, no visible failures |
+| Physical programming | Nexys Video, PROG USB-JTAG | Developer confirmed programming and blinking LED0 |
+| Reset | SW0 active-high | Designed to force LED0 low; detailed board reset test not independently documented |
+| Timing WNS/TNS | Post-route | Not recorded; successful bitstream generation only |
+| LUT/FF/BRAM/DSP | Post-route | Not recorded |
+| Waveform screenshot / board video | Local screenshots | Seen in development conversation; not uploaded to GitHub |
 
-Save the implemented timing and utilisation reports under `results/`. Describe the conditions for any throughput or latency measurement. Do not infer a verified maximum clock frequency from a single slack value.
+**Scope note:** The simulation screenshot belongs to the locally developed design. The repository RTL/TB files are reconstructed to match that behaviour; no new CI, simulation or Vivado implementation run has been performed for these committed files.
 
-## Hardware demonstration
-
-- **Expected behaviour:**
-- **Observed behaviour:** Not recorded.
-- **How it was checked:**
-- **Photo/video:** Pending.
-- **Limitations or outstanding failures:**
-
-## Reusable claim
-
-Write one sentence supported by the evidence above. Leave it pending until measurements are available.
+**Bug fixed during development:** Testbench initially lacked the right source-set/top configuration and attempted to change a parameter at runtime. Parameter override at instantiation and Simulation Sources configuration resolved the build and allowed a passing waveform.

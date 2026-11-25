@@ -1,50 +1,34 @@
 # FPGA Projects
-**Ahmed Abdel · SystemVerilog · Nexys Video · Vivado**
+**Ahmed Abdel · SystemVerilog · Digilent Nexys Video · Vivado**
 
-Small FPGA builds, documented from RTL to simulation and hardware demonstration. Each project will keep its source, verification evidence and measured results together.
+A private engineering portfolio of small, hardware-tested FPGA projects. Each build has its own RTL, constraints, verification notes, reproducibility instructions and evidence ledger. Claims distinguish what was observed on the board from calculations and work still pending.
 
 ## Project index
 
-| Project | Status | Code and evidence |
+| Project | Status | Evidence |
 | --- | --- | --- |
-| [01 · LED pattern generator](projects/01-led-pattern-generator/) | In progress; source and evidence upload pending | [Results](projects/01-led-pattern-generator/RESULTS.md) |
+| [01 · LED Pattern Generator (blinker milestone)](projects/01-led-pattern-generator/) | **Single-LED blinker verified in simulation and on hardware**; multi-LED patterns still planned | [Results](projects/01-led-pattern-generator/RESULTS.md) |
+| [02 · PWM LED Dimmer](projects/02-pwm-led-dimmer/) | **Fixed-duty PWM physically demonstrated**; selectable brightness still planned | [Results](projects/02-pwm-led-dimmer/RESULTS.md) |
+| 03 · Reaction Time Game | Next build | Not started |
 
-This repository currently contains the portfolio structure and documentation templates. RTL, testbenches and measured results have not yet been uploaded.
+## Repository layout
 
-## Find what you need
+Each project uses `README.md` (architecture, operation and build steps), `RESULTS.md` (tested observations versus pending measurements), `rtl/` (SystemVerilog), `tb/` (testbench if available) and `constraints/` (board XDC). Future projects may also include `scripts/`, `results/` and `media/` when actual evidence files are available.
 
-- **Browse a build:** open its folder in the project index.
-- **Find measurements:** open that project's `RESULTS.md`.
-- **Prepare a CV:** use the [CV evidence bank](docs/CV-EVIDENCE.md).
-- **Add the next build:** follow the [short workflow](docs/WORKFLOW.md) and copy the [project template](templates/PROJECT-README.md).
+## Board and development flow
 
-## Inside each project
+- Board: Digilent Nexys Video, Xilinx Artix-7 **xc7a200tsbg484-1**.
+- Tool: Vivado 2026.1 used for the initial LED project.
+- System clock: 100 MHz (10 ns input clock period).
+- Development: write RTL, test, assign correct board I/O, synthesize, implement, generate bitstream, program via PROG USB-JTAG, record results.
+- Do not commit generated Vivado work directories or claim timing/resource numbers without their actual reports.
 
-| Path | Contents |
-| --- | --- |
-| `README.md` | What it does, design decisions, interfaces and how to run it |
-| `rtl/` | SystemVerilog design sources |
-| `tb/` | Testbenches and verification helpers |
-| `constraints/` | Reviewed XDC pin and timing constraints |
-| `scripts/` | Build/simulation commands or portable Tcl scripts |
-| `results/` | Saved timing/utilisation reports and test summaries |
-| `media/` | Waveform screenshots, board photos and short demo clips |
-| `RESULTS.md` | Measurements with links to their evidence |
+## Evidence and honesty
 
-Create folders as files become available. Generated Vivado working directories are excluded by the root `.gitignore`; keep the sources and build instructions needed to reproduce a project.
+The RTL and testbench files here were reconstructed from the code and screenshots shared while these builds were developed. They preserve the demonstrated behaviours but are **not byte-for-byte exports from the local Vivado project**. Confirm/sync your original local sources before treating this repository commit as a formally reproduced build. The physical board demonstrations were reported by the developer; original board videos, screenshots and post-route timing/utilisation reports have not yet been uploaded.
 
-## Completion checklist
+See [CV evidence bank](docs/CV-EVIDENCE.md) and [workflow](docs/WORKFLOW.md).
 
-- [ ] Source and constraints committed.
-- [ ] Simulation checks documented with pass/fail results.
-- [ ] Build instructions include the tool version, FPGA part and top module.
-- [ ] Implemented timing and resource reports saved.
-- [ ] Board behaviour demonstrated, or explicitly labelled simulation-only.
-- [ ] Results linked to the tested commit.
-- [ ] A concise explanation of one design decision or bug fixed.
+## Larger builds
 
-## Larger projects
-
-- [FPGA market engine](https://github.com/A7ma06/FPGA-market-engine)
-
-The larger builds keep their own repositories; this collection is for the smaller practical projects.
+- [FPGA Market Engine](https://github.com/A7ma06/FPGA-market-engine) — maintained separately.

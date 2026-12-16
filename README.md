@@ -9,7 +9,7 @@ A private engineering portfolio of small, hardware-tested FPGA projects. Each bu
 | --- | --- | --- |
 | [01 · LED Pattern Generator (blinker milestone)](projects/01-led-pattern-generator/) | **Single-LED blinker verified in simulation and on hardware**; multi-LED patterns still planned | [Results](projects/01-led-pattern-generator/RESULTS.md) |
 | [02 · PWM LED Dimmer](projects/02-pwm-led-dimmer/) | **Fixed-duty PWM physically demonstrated**; selectable brightness still planned | [Results](projects/02-pwm-led-dimmer/RESULTS.md) |
-| [03 · Reaction Time Game](projects/03-reaction-time-game/) | **RTL simulation passed** · Vivado and board checks pending | [Results](projects/03-reaction-time-game/RESULTS.md) |
+| 03 · Reaction Time Game | Next build | Not started |
 
 ## Repository layout
 
@@ -25,7 +25,7 @@ Each project uses `README.md` (architecture, operation and build steps), `RESULT
 
 ## Evidence and honesty
 
-The RTL and testbench files for projects 01 and 02 were reconstructed from the code and screenshots shared while these builds were developed. They preserve the demonstrated behaviours but are **not byte-for-byte exports from the local Vivado project**. Confirm/sync your original local sources before treating this repository commit as a formally reproduced build. The physical board demonstrations were reported by the developer; original board videos, screenshots and post-route timing/utilisation reports have not yet been uploaded.
+The RTL and testbench files here were reconstructed from the code and screenshots shared while these builds were developed. They preserve the demonstrated behaviours but are **not byte-for-byte exports from the local Vivado project**. Confirm/sync your original local sources before treating this repository commit as a formally reproduced build. The physical board demonstrations were reported by the developer; original board videos, screenshots and post-route timing/utilisation reports have not yet been uploaded.
 
 See [CV evidence bank](docs/CV-EVIDENCE.md) and [workflow](docs/WORKFLOW.md).
 

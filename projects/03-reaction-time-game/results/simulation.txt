@@ -1,0 +1,7 @@
+1733045.00ns INFO     cocotb.reaction_game               Cue waits (game ms) [1954, 2885, 2582, 1546, 1653, 1457, 1332, 1959, 3014, 2725, 2963, 2232, 1733]
+** test_game.bounce_held_and_early      PASS        5465.00           0.01     439141.55  **
+** test_game.reset_and_restart          PASS      117055.00           0.51     229899.64  **
+** test_game.timed_rounds               PASS     1610525.00           3.64     442319.13  **
+** test_game.timeout_and_bouncing_hit   PASS      179225.00           0.33     548753.82  **
+** TESTS=4 PASS=4 FAIL=0 SKIP=0                  1912270.00           4.49     425521.55  **
+PASS: wait 225800000 clocks, hit 23700000 clocks, LEDs 23 / 7

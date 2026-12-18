@@ -1,0 +1,32 @@
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+sh tb/run.sh
+PASS [  READY   ]
+PASS [   WAIT   ]
+PASS [TOO EARLY!]
+PASS [  READY   ]
+PASS [   WAIT   ]
+PASS wait 1692 ms
+PASS [    GO    ]
+PASS [  177 MS  ]
+PASS [  READY   ]
+PASS top at 100 MHz, 202172177 cycles
+PASS startup, 26 configuration bytes, 512 zero bytes, display on
+PASS [  READY   ]
+PASS [   WAIT   ]
+PASS [    GO    ]
+PASS [  237 MS  ]
+PASS [TOO EARLY!]
+PASS [    0 MS  ]
+PASS [    1 MS  ]
+PASS [    6 MS  ]
+PASS [    9 MS  ]
+PASS [   10 MS  ]
+PASS [   99 MS  ]
+PASS [  100 MS  ]
+PASS [  177 MS  ]
+PASS [  999 MS  ]
+PASS [ 1000 MS  ]
+PASS [ 3271 MS  ]
+PASS [ 4095 MS  ]
+PASS no redundant redraw or extra commands
+PASS delay limits, early priority, saturation, replay and 6 ms hold

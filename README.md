@@ -1,7 +1,7 @@
 # FPGA Projects
 **Ahmed Abdel · SystemVerilog · Digilent Nexys Video · Vivado**
 
-A private engineering portfolio of small, hardware-tested FPGA projects. Each build has its own RTL, constraints, verification notes, reproducibility instructions and evidence ledger. Claims distinguish what was observed on the board from calculations and work still pending.
+I built these projects in SystemVerilog on the Digilent Nexys Video. Each project includes the RTL, board constraints and notes on how I tested it.
 
 ## Project index
 
@@ -9,7 +9,7 @@ A private engineering portfolio of small, hardware-tested FPGA projects. Each bu
 | --- | --- | --- |
 | [01 · LED Pattern Generator (blinker milestone)](projects/01-led-pattern-generator/) | **Single-LED blinker verified in simulation and on hardware**; multi-LED patterns still planned | [Results](projects/01-led-pattern-generator/RESULTS.md) |
 | [02 · PWM LED Dimmer](projects/02-pwm-led-dimmer/) | **Fixed-duty PWM physically demonstrated**; selectable brightness still planned | [Results](projects/02-pwm-led-dimmer/RESULTS.md) |
-| 03 · Reaction Time Game | Next build | Not started |
+| [03 · Reaction Time Game](projects/03-reaction-time-game/) | **Tested on Nexys Video** · LED cue and OLED score | [Board photos and simulation](projects/03-reaction-time-game/RESULTS.md) |
 
 ## Repository layout
 
@@ -23,9 +23,9 @@ Each project uses `README.md` (architecture, operation and build steps), `RESULT
 - Development: write RTL, test, assign correct board I/O, synthesize, implement, generate bitstream, program via PROG USB-JTAG, record results.
 - Do not commit generated Vivado work directories or claim timing/resource numbers without their actual reports.
 
-## Evidence and honesty
+## Hardware notes
 
-The RTL and testbench files here were reconstructed from the code and screenshots shared while these builds were developed. They preserve the demonstrated behaviours but are **not byte-for-byte exports from the local Vivado project**. Confirm/sync your original local sources before treating this repository commit as a formally reproduced build. The physical board demonstrations were reported by the developer; original board videos, screenshots and post-route timing/utilisation reports have not yet been uploaded.
+The first two projects use RTL reconstructed from development screenshots. Project 03 includes [photos of the working board](projects/03-reaction-time-game/RESULTS.md) and repeatable logic and display tests. Each project records which files and measurements are available.
 
 See [CV evidence bank](docs/CV-EVIDENCE.md) and [workflow](docs/WORKFLOW.md).
 

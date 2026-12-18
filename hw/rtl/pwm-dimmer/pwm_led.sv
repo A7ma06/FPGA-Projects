@@ -1,6 +1,4 @@
-// Project 02 — PWM LED Dimmer (fixed-duty demonstration)
-// Reconstructed from the RTL shared in development.
-// Default 1024 / 65536 = 1.5625% duty cycle at approximately 1.526 kHz.
+// LED0 stays high for DUTY_COUNTS clocks out of every 65,536.
 module pwm_led #(
     parameter integer DUTY_COUNTS = 1024
 ) (
@@ -16,7 +14,7 @@ module pwm_led #(
             counter <= '0;
             led     <= 1'b0;
         end else begin
-            counter <= counter + 1'b1; // 16-bit wraparound is intentional
+            counter <= counter + 1'b1; // Wrap after 65,535.
             if (counter < DUTY_COUNTS)
                 led <= 1'b1;
             else

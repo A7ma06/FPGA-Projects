@@ -1,7 +1,6 @@
 `timescale 1ns / 1ps
 
-// Reconstructed and slightly cleaned-up testbench from the working
-// 10-cycle XSim waveform shared during Project 01 development.
+// Shorten the interval to ten clocks so both transitions fit in 210 ns.
 module tb_led_blink;
     logic clk = 1'b0;
     logic rst;

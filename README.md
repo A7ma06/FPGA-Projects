@@ -1,34 +1,29 @@
 # FPGA Projects
-**Ahmed Abdel · SystemVerilog · Digilent Nexys Video · Vivado**
 
-I built these projects in SystemVerilog on the Digilent Nexys Video. Each project includes the RTL, board constraints and notes on how I tested it.
+I built these three projects in SystemVerilog on the **Digilent Nexys Video**. I started by blinking one LED, used PWM to control its brightness, then built a reaction game with all eight LEDs and the OLED. Each design uses the board’s 100 MHz clock to drive the Artix-7.
 
-## Project index
+[SystemVerilog](hw/rtl/) · [Pin constraints](hw/constraints/) · [Build in Vivado](docs/build.md) · [Verification](verification/)
 
-| Project | Status | Evidence |
+| Project | What I tested on the board | Source |
 | --- | --- | --- |
-| [01 · LED Pattern Generator (blinker milestone)](projects/01-led-pattern-generator/) | **Single-LED blinker verified in simulation and on hardware**; multi-LED patterns still planned | [Results](projects/01-led-pattern-generator/RESULTS.md) |
-| [02 · PWM LED Dimmer](projects/02-pwm-led-dimmer/) | **Fixed-duty PWM physically demonstrated**; selectable brightness still planned | [Results](projects/02-pwm-led-dimmer/RESULTS.md) |
-| [03 · Reaction Time Game](projects/03-reaction-time-game/) | **Tested on Nexys Video** · LED cue and OLED score | [Board photos and simulation](projects/03-reaction-time-game/RESULTS.md) |
+| [03 · Reaction time game](docs/reaction-game.md) | Wait for the lights, press Centre and read the score in milliseconds | [RTL](hw/rtl/reaction-game/) |
+| [02 · PWM dimmer](docs/pwm-dimmer.md) | Compare LED0 at 50% and 1.5625% duty | [RTL](hw/rtl/pwm-dimmer/) |
+| [01 · LED blinker](docs/led-blinker.md) | Toggle LED0 every half second | [RTL](hw/rtl/led-blinker/) |
 
-## Repository layout
+## Reaction time game
 
-Each project uses `README.md` (architecture, operation and build steps), `RESULTS.md` (tested observations versus pending measurements), `rtl/` (SystemVerilog), `tb/` (testbench if available) and `constraints/` (board XDC). Future projects may also include `scripts/`, `results/` and `media/` when actual evidence files are available.
+**I scored 6 ms by predicting when the lights would come on.** The game starts counting as it lights all eight LEDs and stops when it registers the button press. If it registers the press before the cue, the OLED shows `TOO EARLY!`.
 
-## Board and development flow
+| Wait | Go | My 6 ms score |
+| :---: | :---: | :---: |
+| [![WAIT with all LEDs off](docs/assets/reaction-game/wait.jpg)](docs/assets/reaction-game/wait.jpg) | [![GO with all eight LEDs on](docs/assets/reaction-game/go.jpg)](docs/assets/reaction-game/go.jpg) | [![The board showing 6 MS and four lit LEDs](docs/assets/reaction-game/6ms.jpg)](docs/assets/reaction-game/6ms.jpg) |
 
-- Board: Digilent Nexys Video, Xilinx Artix-7 **xc7a200tsbg484-1**.
-- Tool: Vivado 2026.1 used for the initial LED project.
-- System clock: 100 MHz (10 ns input clock period).
-- Development: write RTL, test, assign correct board I/O, synthesize, implement, generate bitstream, program via PROG USB-JTAG, record results.
-- Do not commit generated Vivado work directories or claim timing/resource numbers without their actual reports.
+## How I timed it
 
-## Hardware notes
+![Game inputs and counters, direct LED cue and SPI display path](docs/assets/reaction-game/architecture.svg)
 
-The first two projects use RTL reconstructed from development screenshots. Project 03 includes [photos of the working board](projects/03-reaction-time-game/RESULTS.md) and repeatable logic and display tests. Each project records which files and measurements are available.
+I used the LEDs for the cue because I wanted the timer and the lights to start on the same clock edge. The OLED takes 512 bytes to redraw. It can update in the background while the game checks the button.
 
-See [CV evidence bank](docs/CV-EVIDENCE.md) and [workflow](docs/WORKFLOW.md).
+The [full simulation](verification/reaction-game/check_top.cpp) drives the buttons and reads the simulated SPI pins. It catches an early press, starts another round and decodes `177 MS` from the pixels.
 
-## Larger builds
-
-- [FPGA Market Engine](https://github.com/A7ma06/FPGA-market-engine) — maintained separately.
+[Play a round](docs/reaction-game.md) · [See the test results](verification/reaction-game/simulation.txt) · [Run the tests](verification/README.md#reaction-time-game)

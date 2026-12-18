@@ -1,6 +1,4 @@
-// Project 01 — single-LED blinker milestone for the LED Pattern Generator.
-// Reconstructed from the working design shared during development.
-// Hardware target: Nexys Video 100 MHz clock; active-high reset via SW0.
+// At 100 MHz, 50 million clocks give a half-second between toggles.
 module LedSequentialBlinker #(
     parameter integer TOGGLE_CYCLES = 50_000_000
 ) (

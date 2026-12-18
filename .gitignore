@@ -1,4 +1,4 @@
-# Generate Vivado project/build files under build/
+# Local Vivado builds and waveforms
 build/
 **/.Xil/
 **/*.cache/
@@ -28,7 +28,3 @@ __pycache__/
 .env
 .env.*
 !.env.example
-
-# Deliberately keep RTL, XDC, Tcl, IP configuration, .rpt,
-# results summaries and media. Copy useful simulation logs
-# into results/*.txt before committing.

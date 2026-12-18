@@ -1,11 +1,11 @@
-# Nexys Video reaction game for module top
+# Nexys Video reaction game
 # Pin source https://github.com/Digilent/digilent-xdc/blob/master/Nexys-Video-Master.xdc
 
 # 100 MHz system clock
 set_property -dict { PACKAGE_PIN R4  IOSTANDARD LVCMOS33 } [get_ports {clk}]
 create_clock -name sys_clk -period 10.000 [get_ports {clk}]
 
-# Active-high buttons in order: Up, Left, Centre
+# Up resets the game, Left starts a round and Centre records the press.
 set_property -dict { PACKAGE_PIN F15 IOSTANDARD LVCMOS12 } [get_ports {rst}]
 set_property -dict { PACKAGE_PIN C22 IOSTANDARD LVCMOS12 } [get_ports {btn_start}]
 set_property -dict { PACKAGE_PIN B22 IOSTANDARD LVCMOS12 } [get_ports {btn_reaction}]

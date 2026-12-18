@@ -15,7 +15,7 @@ module top (
     logic [11:0] reaction_time;
     logic        oled_rst, oled_ready, game_rst;
 
-    // Four clocks of reset on configuration. Only the game resets on BTNU.
+    // Hold the OLED in reset for four clocks at startup. BTNU resets only the game.
     logic [3:0] startup_pipe = 4'b1111;
     (* ASYNC_REG = "TRUE" *) logic [1:0] reset_pipe = 2'b11;
 
